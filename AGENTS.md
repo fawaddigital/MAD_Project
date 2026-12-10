@@ -23,6 +23,7 @@ This document provides a technical overview of how the **MLExplorer** Android ap
 - **Language:** Java (Android SDK)
 - **UI Paradigm:** Android XML Layouts (`AppCompatActivity`)
 - **Minimum / Target SDK:** Configured in [`build.gradle.kts`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/build.gradle.kts)
+- **Documentation:** [`README.md`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/README.md) (Project documentation and technical overview)
 
 ---
 
