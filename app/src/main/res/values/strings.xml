@@ -1,0 +1,55 @@
+<resources>
+    <string name="app_name">ML Explorer</string>
+    <string name="welcome_title">Welcome to ML Explorer</string>
+    <string name="welcome_subtitle">Discover Artificial Intelligence and Machine Learning. Learn something new every day.</string>
+    <string name="get_started">Get Started</string>
+    <string name="ml_text">ML</string>
+    <string name="welcome_back">Welcome Back!</string>
+    <string name="login_to_continue_your_learning_journey">Login to continue your learning journey</string>
+    <string name="ml">ML</string>
+    <string name="email_or_username">Email or Username</string>
+    <string name="password">Password</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="login">Login</string>
+    <string name="don_t_have_an_account_register">Don\'t have an account? Register</string>
+    <string name="join_ml_explorer_and_start_learning">Join ML Explorer and start learning</string>
+    <string name="create_account">Create Account</string>
+    <string name="full_name">Full Name</string>
+    <string name="email_address">Email Address</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="register">Register</string>
+    <string name="already_have_an_account_login">Already have an account? Login</string>
+    <string name="ML">ML</string>
+    <string name="Password">Password</string>
+    <string name="forgot_logo">ML</string>
+    <string name="forgot_title">Forgot Password?</string>
+    <string name="forgot_description">Enter your registered email address. We will simulate a password recovery process.</string>
+    <string name="email_hint">Email address</string>
+    <string name="recover_password">Recover Password</string>
+    <string name="back_to_login">Back to Login</string>
+    <string name="new_password_title">Create New Password</string>
+    <string name="new_password_description">Enter your new password and confirm it below.</string>
+    <string name="new_password_hint">New Password</string>
+    <string name="confirm_password_hint">Confirm Password</string>
+    <string name="save_password">Save Password</string>
+
+    <string name="dashboard_app_name">ML EXPLORER</string>
+    <string name="dashboard_welcome">Welcome, Student!</string>
+    <string name="dashboard_subtitle">Explore the world of Artificial Intelligence.</string>
+    <string name="dashboard_modules">Learning Modules</string>
+    <string name="dashboard_explore">📚  Explore Topics</string>
+    <string name="dashboard_explore_desc">Learn AI and Machine Learning basics</string>
+    <string name="dashboard_algorithms">🧠  ML Algorithms</string>
+    <string name="dashboard_algorithms_desc">Discover popular machine learning algorithms</string>
+    <string name="dashboard_quiz">📝  Practice Quiz</string>
+    <string name="dashboard_quiz_desc">Test your knowledge with simple questions</string>
+    <string name="dashboard_saved">⭐  Saved Topics</string>
+    <string name="dashboard_saved_desc">Keep your favorite learning topics</string>
+    <string name="dashboard_logout">Logout</string>
+
+
+    <string name="default_student_name">Student</string>
+    <string name="welcome_user">Welcome, %1$s!</string>
+
+
+</resources>

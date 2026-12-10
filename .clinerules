@@ -1,0 +1,8 @@
+# Mandatory Agent Rules
+
+ALWAYS update AGENTS.md whenever ANY changes (small or large) are made to the codebase.
+
+## Rule Guidelines:
+1. Every time you create, edit, or delete any file in this project (Java, Kotlin, XML layout, Gradle build script, Manifest, assets, etc.), you MUST update AGENTS.md before completing the response.
+2. Ensure AGENTS.md accurately reflects the updated functionality, screen flows, persistence logic, and file references.
+3. No code change is considered complete until AGENTS.md is updated.
