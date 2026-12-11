@@ -1,13 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Basic Palette -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <color name="primary">#1D4ED8</color>
-    <color name="primary_dark">#1E40AF</color>
-    <color name="accent">#2563EB</color>
-    <color name="background">#F1F5F9</color>
+    <!-- Brand & Accent Colors (Modern Tech Indigo + Teal) -->
+    <color name="primary">#4F46E5</color>
+    <color name="primary_dark">#3730A3</color>
+    <color name="primary_container">#EEF2FF</color>
+    <color name="on_primary_container">#312E81</color>
+
+    <color name="secondary">#0D9488</color>
+    <color name="secondary_container">#F0FDFA</color>
+    <color name="on_secondary_container">#115E59</color>
+
+    <color name="accent">#6366F1</color>
+    <color name="accent_soft">#E0E7FF</color>
+
+    <!-- Surfaces & Backgrounds -->
+    <color name="background">#F8FAFC</color>
+    <color name="surface">#FFFFFF</color>
     <color name="card_background">#FFFFFF</color>
+    <color name="card_stroke">#E2E8F0</color>
+    <color name="divider">#F1F5F9</color>
+
+    <!-- Typography Colors -->
     <color name="text_primary">#0F172A</color>
-    <color name="text_secondary">#475569</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="text_tertiary">#94A3B8</color>
+
+    <!-- Category Accents for Dashboard -->
+    <color name="cat_explore_bg">#EEF2FF</color>
+    <color name="cat_explore_icon">#4F46E5</color>
+    <color name="cat_algo_bg">#F0FDF4</color>
+    <color name="cat_algo_icon">#16A34A</color>
+    <color name="cat_quiz_bg">#FFF7ED</color>
+    <color name="cat_quiz_icon">#EA580C</color>
+    <color name="cat_saved_bg">#FEF2F2</color>
+    <color name="cat_saved_icon">#DC2626</color>
 </resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Dark Palette -->
+    <color name="primary">#818CF8</color>
+    <color name="primary_dark">#1E1B4B</color>
+    <color name="primary_container">#1E1B4B</color>
+    <color name="on_primary_container">#E0E7FF</color>
+
+    <color name="secondary">#2DD4BF</color>
+    <color name="secondary_container">#134E4A</color>
+    <color name="on_secondary_container">#CCFBF1</color>
+
+    <color name="accent">#A5B4FC</color>
+    <color name="accent_soft">#312E81</color>
+
+    <!-- Surfaces & Backgrounds -->
+    <color name="background">#0F172A</color>
+    <color name="surface">#1E293B</color>
+    <color name="card_background">#1E293B</color>
+    <color name="card_stroke">#334155</color>
+    <color name="divider">#1E293B</color>
+
+    <!-- Typography Colors -->
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_tertiary">#64748B</color>
+
+    <!-- Category Accents for Dark Dashboard -->
+    <color name="cat_explore_bg">#1E1B4B</color>
+    <color name="cat_explore_icon">#818CF8</color>
+    <color name="cat_algo_bg">#064E3B</color>
+    <color name="cat_algo_icon">#4ADE80</color>
+    <color name="cat_quiz_bg">#431407</color>
+    <color name="cat_quiz_icon">#FB923C</color>
+    <color name="cat_saved_bg">#450A0A</color>
+    <color name="cat_saved_icon">#FCA5A5</color>
+</resources>

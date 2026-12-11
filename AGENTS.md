@@ -1,6 +1,6 @@
 # MLExplorer - Agent & Application Context Document
 
-This document provides a technical overview of how the **MLExplorer** Android application works, including its architecture, screen flows, data storage mechanisms, and operational guidelines.
+This document provides a technical overview of how the **MLExplorer** Android application works, including its architecture, screen flows, data storage mechanisms, UI/UX design tokens, and operational guidelines.
 
 > [!IMPORTANT]
 > **MANDATORY AGENT RULE:**
@@ -21,14 +21,17 @@ This document provides a technical overview of how the **MLExplorer** Android ap
 - **Project Name:** ML Explorer
 - **Package Name:** `com.fawad.mlexplorer`
 - **Language:** Java (Android SDK)
-- **UI Paradigm:** Android XML Layouts (`AppCompatActivity`)
-- **Minimum / Target SDK:** Configured in [`build.gradle.kts`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/build.gradle.kts)
+- **UI Paradigm:** Material 3 XML Layouts with [`MaterialButton`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/res/layout/activity_main.xml), [`TextInputLayout`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/res/layout/activity_login.xml), and [`MaterialCardView`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/res/layout/activity_dashboard.xml)
+- **Minimum / Target SDK:** Configured in [`build.gradle.kts`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/build.gradle.kts) (minSdk 24, compileSdk/targetSdk 37)
 - **Documentation:** [`README.md`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/README.md) (Project documentation and technical overview)
 
 ---
 
-## 2. Architecture & Data Persistence
+## 2. Architecture & Design System
 
+- **Design System:** Material 3 DayNight design tokens with Deep Tech Indigo (`#4F46E5` light / `#818CF8` dark) and Teal accents (`#0D9488` light / `#2DD4BF` dark).
+- **Edge-to-Edge Support:** Enabled across all activities (`WindowCompat.enableEdgeToEdge(getWindow())` + `ViewCompat.setOnApplyWindowInsetsListener`) for status and navigation bar insets.
+- **Form Controls:** Outlined [`TextInputLayout`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/res/layout/activity_login.xml) fields with start vector icons and password visibility toggles.
 - **Data Persistence:** Uses Android `SharedPreferences` under the file name `"UserData"`.
   - Keys stored:
     - `"name"` (String) - User's full name.
@@ -41,7 +44,7 @@ This document provides a technical overview of how the **MLExplorer** Android ap
 ## 3. Screen Structure & Flow
 
 ```
-[MainActivity] (Launcher)
+[MainActivity] (Landing & Feature Showcase)
        │
        ▼ (Get Started button)
 [LoginActivity] ◄──────────────────┬─────────────────┐
@@ -64,11 +67,15 @@ This document provides a technical overview of how the **MLExplorer** Android ap
 ### A. [`MainActivity`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/java/com/fawad/mlexplorer/MainActivity.java)
 - **Manifest Role:** Main launcher activity (`android.intent.action.MAIN`, `android.intent.category.LAUNCHER`).
 - **Layout:** [`activity_main.xml`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/res/layout/activity_main.xml)
-- **Functionality:** Welcomes the user with a landing page and a "Get Started" button (`btnGetStarted`) which opens `LoginActivity`.
+- **Functionality:**
+  - Configures edge-to-edge system bar insets.
+  - Displays hero brand logo badge, value proposition points, and a prominent "Get Started" `MaterialButton` (`btnGetStarted`) to open `LoginActivity`.
 
 ### B. [`RegisterActivity`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/java/com/fawad/mlexplorer/RegisterActivity.java)
 - **Layout:** [`activity_register.xml`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/res/layout/activity_register.xml)
 - **Functionality:**
+  - Configures edge-to-edge system insets.
+  - Outlined text input fields with start vector icons (`ic_person`, `ic_email`, `ic_lock`).
   - Collects Name, Email, Password, and Confirm Password.
   - Validates non-empty fields, email format (`Patterns.EMAIL_ADDRESS`), minimum password length (6 characters), and password confirmation matching.
   - On valid submission, saves `name`, `email`, and `password` to `SharedPreferences` (`"UserData"`).
@@ -78,6 +85,7 @@ This document provides a technical overview of how the **MLExplorer** Android ap
 - **Layout:** [`activity_login.xml`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/res/layout/activity_login.xml)
 - **Functionality:**
   - Configures edge-to-edge system insets.
+  - Outlined text input fields with start vector icons (`ic_email`, `ic_lock`) and password visibility toggle.
   - Validates credentials input against stored values in `SharedPreferences` (`"UserData"`).
   - On success, launches `DashboardActivity` with flags `FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_CLEAR_TASK`.
   - Provides navigation links to `RegisterActivity` and `ForgotPasswordActivity`.
@@ -85,14 +93,17 @@ This document provides a technical overview of how the **MLExplorer** Android ap
 ### D. [`ForgotPasswordActivity`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/java/com/fawad/mlexplorer/ForgotPasswordActivity.java)
 - **Layout:** [`activity_forgot_password.xml`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/res/layout/activity_forgot_password.xml)
 - **Functionality:**
-  - Takes user's email input, validates format.
+  - Configures edge-to-edge system insets.
+  - Takes user's email input via outlined `TextInputLayout`, validates format.
   - Checks if the entered email matches the saved email in `SharedPreferences` (`"UserData"`).
   - On match, opens `NewPasswordActivity`, passing `email` as an Intent extra.
 
 ### E. [`NewPasswordActivity`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/java/com/fawad/mlexplorer/NewPasswordActivity.java)
 - **Layout:** [`activity_new_password.xml`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/res/layout/activity_new_password.xml)
 - **Functionality:**
+  - Configures edge-to-edge system insets.
   - Verifies recovery intent extra `email`.
+  - Outlined password fields with start icons and password toggles.
   - Validates new password inputs (non-empty, length >= 6, password match).
   - Updates the stored password in `SharedPreferences` (`"UserData"`).
   - Returns to `LoginActivity` with `FLAG_ACTIVITY_CLEAR_TOP | FLAG_ACTIVITY_SINGLE_TOP`.
@@ -100,9 +111,11 @@ This document provides a technical overview of how the **MLExplorer** Android ap
 ### F. [`DashboardActivity`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/java/com/fawad/mlexplorer/DashboardActivity.java)
 - **Layout:** [`activity_dashboard.xml`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/res/layout/activity_dashboard.xml)
 - **Functionality:**
-  - Authenticated user home screen.
-  - Reads saved `"name"` from `SharedPreferences` (`"UserData"`) and displays a welcome header (`tvWelcome`).
-  - Provides a Logout button (`btnLogout`) which clears activity stack and returns to `LoginActivity`.
+  - Configures edge-to-edge system insets.
+  - Reads saved `"name"` from `SharedPreferences` (`"UserData"`), displays personalized welcome header (`tvWelcome`), and dynamically sets the avatar initial badge (`tvAvatarInitial`).
+  - Search discovery bar and hero active learning path progress card.
+  - Grid of interactive Material3 module cards with vector icons and category accents.
+  - Outlined Logout button (`btnLogout`) which clears activity stack and returns to `LoginActivity`.
 
 ---
 
@@ -110,6 +123,6 @@ This document provides a technical overview of how the **MLExplorer** Android ap
 
 Whenever any changes are made:
 1. **New Screens/Activities:** Add entry under section 3 (Flow diagram) and section 4 (Component Deep Dive).
-2. **Data Model / Storage Changes:** Update section 2 (Architecture & Data Persistence) if database/SharedPreferences/API structure changes.
-3. **UI/UX Changes:** Update layout references and interactions described in section 4.
+2. **Data Model / Storage Changes:** Update section 2 (Architecture & Design System) if database/SharedPreferences/API structure changes.
+3. **UI/UX Changes:** Update layout references and design tokens described in section 2 and section 4.
 4. **Dependencies / Build Changes:** Update section 1 or relevant tech stack notes.

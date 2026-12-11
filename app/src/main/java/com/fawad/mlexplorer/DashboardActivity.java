@@ -7,18 +7,32 @@ import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 public class DashboardActivity extends AppCompatActivity {
 
-    TextView tvWelcome;
+    TextView tvWelcome, tvAvatarInitial;
     Button btnLogout;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_dashboard);
 
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top,
+                    systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
         tvWelcome = findViewById(R.id.tvWelcome);
+        tvAvatarInitial = findViewById(R.id.tvAvatarInitial);
         btnLogout = findViewById(R.id.btnLogout);
 
         // Get the registered user's name
@@ -34,6 +48,12 @@ public class DashboardActivity extends AppCompatActivity {
         tvWelcome.setText(
                 getString(R.string.welcome_user, name)
         );
+
+        // Set avatar initial
+        if (!name.trim().isEmpty()) {
+            String initial = String.valueOf(name.trim().charAt(0)).toUpperCase();
+            tvAvatarInitial.setText(initial);
+        }
 
         // Logout button
         btnLogout.setOnClickListener(v -> logoutUser());
