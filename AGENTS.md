@@ -23,7 +23,10 @@ This document provides a technical overview of how the **MLExplorer** Android ap
 - **Language:** Java (Android SDK)
 - **UI Paradigm:** Material 3 XML Layouts with [`MaterialButton`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/res/layout/activity_main.xml), [`TextInputLayout`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/res/layout/activity_login.xml), and [`MaterialCardView`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/res/layout/activity_dashboard.xml)
 - **Minimum / Target SDK:** Configured in [`build.gradle.kts`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/build.gradle.kts) (minSdk 24, compileSdk/targetSdk 37)
-- **Documentation:** [`README.md`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/README.md) (Project documentation and technical overview)
+- **Documentation & Submissions:**
+  - [`README.md`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/README.md) (Project documentation and technical overview)
+  - [`Assignment_1_Feasibility_Study.docx`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/Assignment_1_Feasibility_Study.docx) (Assignment 1 Feasibility Study Word Document - Max 2 pages)
+  - [`Assignment_1_Feasibility_Study.md`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/Assignment_1_Feasibility_Study.md) (Markdown text of Assignment 1)
 
 ---
 
