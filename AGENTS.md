@@ -35,11 +35,11 @@ This document provides a technical overview of how the **MLExplorer** Android ap
 - **Design System:** Material 3 DayNight design tokens with Deep Tech Indigo (`#4F46E5` light / `#818CF8` dark) and Teal accents (`#0D9488` light / `#2DD4BF` dark).
 - **Edge-to-Edge Support:** Enabled across all activities (`WindowCompat.enableEdgeToEdge(getWindow())` + `ViewCompat.setOnApplyWindowInsetsListener`) for status and navigation bar insets.
 - **Form Controls:** Outlined [`TextInputLayout`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/res/layout/activity_login.xml) fields with start vector icons and password visibility toggles.
-- **Data Persistence:** Uses Android `SharedPreferences` under the file name `"UserData"`.
-  - Keys stored:
-    - `"name"` (String) - User's full name.
-    - `"email"` (String) - Registered user email address.
-    - `"password"` (String) - User password.
+- **Data Persistence:** 
+  - **User Data:** Uses Android `SharedPreferences` under the file name `"UserData"`.
+    - Keys stored: `"name"`, `"email"`, `"password"`.
+  - **Machine Learning Topics Data:** Uses local **SQLite Database** (`mlexplorer.db`) managed via [`DatabaseHelper`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/java/com/fawad/mlexplorer/DatabaseHelper.java).
+    - Table: `topics` (`id`, `title`, `category`, `description`, `difficulty`, `is_saved`).
 - **State Flow & Navigation:** Direct `Intent`-based navigation between Activities.
 
 ---
@@ -119,6 +119,15 @@ This document provides a technical overview of how the **MLExplorer** Android ap
   - Search discovery bar and hero active learning path progress card.
   - Grid of interactive Material3 module cards with vector icons and category accents.
   - Outlined Logout button (`btnLogout`) which clears activity stack and returns to `LoginActivity`.
+
+### G. [`MLTopic.java`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/java/com/fawad/mlexplorer/MLTopic.java)
+- **Role:** Model class representing a Machine Learning topic.
+- **Fields:** `id` (int), `title` (String), `category` (String), `description` (String), `difficulty` (String), `isSaved` (int).
+
+### H. [`DatabaseHelper.java`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/java/com/fawad/mlexplorer/DatabaseHelper.java)
+- **Role:** `SQLiteOpenHelper` database manager.
+- **Database:** `mlexplorer.db` (Version 1).
+- **Features:** Auto-seeds initial ML topics (Linear Regression, Decision Trees, K-Means Clustering, CNNs, Transformers) and provides CRUD methods (`getAllTopics()`, `getTopicsByCategory()`, `getSavedTopics()`, `addTopic()`, `updateTopic()`, `deleteTopic()`, `toggleSaveTopic()`).
 
 ---
 
