@@ -63,4 +63,5 @@
     <string name="hero_continue">Continue</string>
     <string name="badge_in_progress">IN PROGRESS</string>
     <string name="default_avatar_initial">S</string>
+    <string name="topic_count_format">%1$d Topics</string>
 </resources>

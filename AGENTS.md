@@ -115,10 +115,13 @@ This document provides a technical overview of how the **MLExplorer** Android ap
 - **Layout:** [`activity_dashboard.xml`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/res/layout/activity_dashboard.xml)
 - **Functionality:**
   - Configures edge-to-edge system insets.
-  - Reads saved `"name"` from `SharedPreferences` (`"UserData"`), displays personalized welcome header (`tvWelcome`), and dynamically sets the avatar initial badge (`tvAvatarInitial`).
-  - Search discovery bar and hero active learning path progress card.
-  - Grid of interactive Material3 module cards with vector icons and category accents.
-  - Outlined Logout button (`btnLogout`) which clears activity stack and returns to `LoginActivity`.
+  - **Navigation Drawer (`DrawerLayout` + `NavigationView` + `nav_header.xml`):** Integrates MaterialToolbar with hamburger icon (`ActionBarDrawerToggle`) to access modules (Dashboard, ML Library, Saved Topics, Add Topic, About, Logout).
+  - **Tab Navigation (`TabLayout`):** Scrollable category tabs ("All Topics", "Supervised", "Unsupervised", "Deep Learning", "Saved") to filter SQLite database records dynamically.
+  - **Data Display (`RecyclerView` + `MLTopicAdapter`):** Renders ML topics directly from SQLite (`DatabaseHelper.java`).
+  - **Options Menu (`menu_dashboard_options.xml`):** Application-level actions (Add Topic, Refresh Topics, Reset Sample Data, About ML Explorer, Logout).
+  - **Context Menu (`menu_topic_context.xml`):** Long-press on list items triggers item options (Edit Topic, Delete Topic, Bookmark, Share).
+  - **Popup Menu (`menu_topic_popup.xml`):** 3-dots overflow button click triggers quick card options (Quick View Details, Toggle Bookmark, Copy Description).
+  - **Dialogs & Actions:** Interactive Material Alert Dialogs for Add/Edit topics, details popup, and delete confirmations.
 
 ### G. [`MLTopic.java`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/java/com/fawad/mlexplorer/MLTopic.java)
 - **Role:** Model class representing a Machine Learning topic.

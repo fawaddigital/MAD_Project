@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_home"
+            android:icon="@drawable/ic_home"
+            android:title="Dashboard Home" />
+        <item
+            android:id="@+id/nav_library"
+            android:icon="@drawable/ic_ml_algorithms"
+            android:title="ML Topic Library" />
+        <item
+            android:id="@+id/nav_saved"
+            android:icon="@drawable/ic_saved_topics"
+            android:title="Saved Topics" />
+        <item
+            android:id="@+id/nav_add_topic"
+            android:icon="@drawable/ic_add"
+            android:title="Add New ML Topic" />
+    </group>
+
+    <item android:title="Account &amp; Info">
+        <menu>
+            <item
+                android:id="@+id/nav_about"
+                android:icon="@drawable/ic_info"
+                android:title="About ML Explorer" />
+            <item
+                android:id="@+id/nav_logout"
+                android:icon="@drawable/ic_logout"
+                android:title="Logout" />
+        </menu>
+    </item>
+
+</menu>
