@@ -43,6 +43,9 @@ public class RegisterActivity extends AppCompatActivity {
         btnRegister = findViewById(R.id.btnRegister);
         tvLogin = findViewById(R.id.tvLogin);
 
+        // Highlight Sign In Link
+        tvLogin.setText(android.text.Html.fromHtml("Already have an account? <font color='#4F46E5'><b>Sign In</b></font>", android.text.Html.FROM_HTML_MODE_LEGACY));
+
         btnRegister.setOnClickListener(v -> registerUser());
 
         tvLogin.setOnClickListener(v -> {

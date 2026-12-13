@@ -40,6 +40,9 @@ public class LoginActivity extends AppCompatActivity {
         tvRegister = findViewById(R.id.tvRegister);
         tvForgotPassword = findViewById(R.id.tvForgotPassword);
 
+        // Highlight Register Link
+        tvRegister.setText(android.text.Html.fromHtml("Don't have an account? <font color='#4F46E5'><b>Register</b></font>", android.text.Html.FROM_HTML_MODE_LEGACY));
+
         // Open Forgot Password Screen
         tvForgotPassword.setOnClickListener(v -> {
             Intent intent = new Intent(LoginActivity.this,

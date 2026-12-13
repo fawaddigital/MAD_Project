@@ -53,6 +53,7 @@
         <FrameLayout
             android:layout_width="80dp"
             android:layout_height="80dp"
+            android:layout_gravity="center_horizontal"
             android:background="@drawable/bg_logo_container"
             android:elevation="4dp">
 

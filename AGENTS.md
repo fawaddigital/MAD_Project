@@ -72,7 +72,7 @@ This document provides a technical overview of how the **MLExplorer** Android ap
 - **Layout:** [`activity_main.xml`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/res/layout/activity_main.xml)
 - **Functionality:**
   - Configures edge-to-edge system bar insets.
-  - Displays hero brand logo badge, value proposition points, and a prominent "Get Started" `MaterialButton` (`btnGetStarted`) to open `LoginActivity`.
+  - Displays centered hero brand logo badge, value proposition points, and a prominent "Get Started" `MaterialButton` (`btnGetStarted`) to open `LoginActivity`.
 
 ### B. [`RegisterActivity`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/java/com/fawad/mlexplorer/RegisterActivity.java)
 - **Layout:** [`activity_register.xml`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/res/layout/activity_register.xml)
@@ -82,6 +82,7 @@ This document provides a technical overview of how the **MLExplorer** Android ap
   - Collects Name, Email, Password, and Confirm Password.
   - Validates non-empty fields, email format (`Patterns.EMAIL_ADDRESS`), minimum password length (6 characters), and password confirmation matching.
   - On valid submission, saves `name`, `email`, and `password` to `SharedPreferences` (`"UserData"`).
+  - Highlights bottom "Sign In" link formatted cleanly via `Html.fromHtml` with accent color.
   - Navigates to `LoginActivity` and finishes `RegisterActivity`.
 
 ### C. [`LoginActivity`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/java/com/fawad/mlexplorer/LoginActivity.java)
@@ -89,6 +90,7 @@ This document provides a technical overview of how the **MLExplorer** Android ap
 - **Functionality:**
   - Configures edge-to-edge system insets.
   - Outlined text input fields with start vector icons (`ic_email`, `ic_lock`) and password visibility toggle.
+  - Highlights bottom "Register" link formatted cleanly via `Html.fromHtml` with accent color.
   - Validates credentials input against stored values in `SharedPreferences` (`"UserData"`).
   - On success, launches `DashboardActivity` with flags `FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_CLEAR_TASK`.
   - Provides navigation links to `RegisterActivity` and `ForgotPasswordActivity`.
