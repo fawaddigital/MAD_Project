@@ -14,6 +14,8 @@
 
 **ML Explorer** is an Android application built with **Java** and **Material 3 XML Layouts**. Extended for **Assignment 3**, it features full authentication (Login, Register, Password Recovery), an internal **SQLite Database** (`mlexplorer.db`), custom **RecyclerView Adapters**, a **Navigation Drawer**, category **Tab Navigation**, and 3 menu implementations (**Options Menu**, **Context Menu**, and **Popup Menu**).
 
+It serves as an interactive platform for exploring and organizing core Machine Learning concepts, algorithms, and practical models.
+
 ---
 
 ## ✨ Features (Assignments 2 & 3)
