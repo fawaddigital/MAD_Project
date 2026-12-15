@@ -16,6 +16,8 @@
 
 It serves as an interactive platform for exploring and organizing core Machine Learning concepts, algorithms, and practical models.
 
+Designed with modern Android development guidelines to deliver a smooth user experience across devices.
+
 ---
 
 ## ✨ Features (Assignments 2 & 3)
