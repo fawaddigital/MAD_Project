@@ -8,17 +8,18 @@
     android:background="@color/background"
     android:padding="24dp">
 
-    <!-- Top Badge -->
+    <!-- Top Badge (Centered) -->
     <LinearLayout
         android:id="@+id/badgeLayout"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="24dp"
         android:background="@drawable/bg_badge"
-        android:gravity="center_vertical"
+        android:gravity="center"
         android:orientation="horizontal"
-        android:paddingHorizontal="14dp"
-        android:paddingVertical="6dp"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -40,95 +41,114 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Main Content Container -->
+    <!-- Main Content Container (Centered Vertically & Horizontally) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:gravity="center_vertical"
+        android:gravity="center"
         android:orientation="vertical"
         app:layout_constraintBottom_toTopOf="@id/btnGetStarted"
         app:layout_constraintTop_toBottomOf="@id/badgeLayout">
 
         <!-- Logo Icon Container -->
         <FrameLayout
-            android:layout_width="80dp"
-            android:layout_height="80dp"
+            android:layout_width="84dp"
+            android:layout_height="84dp"
             android:layout_gravity="center_horizontal"
             android:background="@drawable/bg_logo_container"
-            android:elevation="4dp">
+            android:elevation="6dp">
 
             <ImageView
-                android:layout_width="44dp"
-                android:layout_height="44dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:layout_gravity="center"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_ml_logo"
                 app:tint="@color/white" />
         </FrameLayout>
 
-        <!-- App Name & Welcome Title -->
+        <!-- App Name & Welcome Title (Centered) -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
             android:text="@string/welcome_title"
             android:textColor="@color/text_primary"
-            android:textSize="32sp"
+            android:textSize="30sp"
             android:textStyle="bold" />
 
-        <!-- Description -->
+        <!-- Description (Centered) -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
             android:layout_marginTop="12dp"
+            android:gravity="center"
             android:lineSpacingExtra="4dp"
             android:text="@string/welcome_subtitle"
             android:textColor="@color/text_secondary"
-            android:textSize="15sp" />
+            android:textSize="14sp" />
 
-        <!-- Feature List -->
-        <LinearLayout
+        <!-- Sleek Feature Showcase Card -->
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:orientation="vertical">
+            android:layout_marginTop="28dp"
+            app:cardBackgroundColor="@color/surface"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/card_stroke"
+            app:strokeWidth="1dp">
 
-            <!-- Feature 1 -->
-            <TextView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:drawablePadding="12dp"
-                android:gravity="center_vertical"
-                android:text="@string/feature_curriculum"
-                android:textColor="@color/text_primary"
-                android:textSize="14sp"
-                app:drawableStartCompat="@drawable/ic_check_circle" />
+                android:orientation="vertical"
+                android:padding="20dp">
 
-            <!-- Feature 2 -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:drawablePadding="12dp"
-                android:gravity="center_vertical"
-                android:text="@string/feature_quizzes"
-                android:textColor="@color/text_primary"
-                android:textSize="14sp"
-                app:drawableStartCompat="@drawable/ic_check_circle" />
+                <!-- Feature 1 -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:drawablePadding="12dp"
+                    android:gravity="center_vertical"
+                    android:text="@string/feature_curriculum"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    app:drawableStartCompat="@drawable/ic_check_circle"
+                    app:drawableTint="@color/secondary" />
 
-            <!-- Feature 3 -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:drawablePadding="12dp"
-                android:gravity="center_vertical"
-                android:text="@string/feature_dashboard"
-                android:textColor="@color/text_primary"
-                android:textSize="14sp"
-                app:drawableStartCompat="@drawable/ic_check_circle" />
+                <!-- Feature 2 -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:drawablePadding="12dp"
+                    android:gravity="center_vertical"
+                    android:text="@string/feature_quizzes"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    app:drawableStartCompat="@drawable/ic_check_circle"
+                    app:drawableTint="@color/secondary" />
 
-        </LinearLayout>
+                <!-- Feature 3 -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:drawablePadding="12dp"
+                    android:gravity="center_vertical"
+                    android:text="@string/feature_dashboard"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    app:drawableStartCompat="@drawable/ic_check_circle"
+                    app:drawableTint="@color/secondary" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
 
     </LinearLayout>
 
@@ -137,7 +157,7 @@
         android:id="@+id/btnGetStarted"
         android:layout_width="match_parent"
         android:layout_height="58dp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginBottom="8dp"
         android:text="@string/get_started"
         android:textColor="@color/white"
         android:textSize="16sp"

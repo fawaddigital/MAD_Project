@@ -72,7 +72,7 @@ This document provides a technical overview of how the **MLExplorer** Android ap
 - **Layout:** [`activity_main.xml`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/res/layout/activity_main.xml)
 - **Functionality:**
   - Configures edge-to-edge system bar insets.
-  - Displays centered hero brand logo badge, value proposition points, and a prominent "Get Started" `MaterialButton` (`btnGetStarted`) to open `LoginActivity`.
+  - Displays centered top platform badge (`badgeLayout`), centered hero brand logo badge, centered "Discover AI & Machine Learning" headline & subtitle, sleek Material 3 feature showcase card, and a prominent "Get Started" `MaterialButton` (`btnGetStarted`) to open `LoginActivity`.
 
 ### B. [`RegisterActivity`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/java/com/fawad/mlexplorer/RegisterActivity.java)
 - **Layout:** [`activity_register.xml`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/res/layout/activity_register.xml)
