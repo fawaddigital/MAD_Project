@@ -38,4 +38,12 @@
     <color name="cat_quiz_icon">#EA580C</color>
     <color name="cat_saved_bg">#FEF2F2</color>
     <color name="cat_saved_icon">#DC2626</color>
+
+    <!-- Difficulty Pill Colors (Light) -->
+    <color name="diff_beginner_bg">#F0FDF4</color>
+    <color name="diff_beginner_text">#16A34A</color>
+    <color name="diff_intermediate_bg">#EFF6FF</color>
+    <color name="diff_intermediate_text">#2563EB</color>
+    <color name="diff_advanced_bg">#FAF5FF</color>
+    <color name="diff_advanced_text">#9333EA</color>
 </resources>

@@ -68,6 +68,24 @@ public class MLTopicAdapter extends RecyclerView.Adapter<MLTopicAdapter.TopicVie
         holder.tvDescription.setText(topic.getDescription());
         holder.tvDifficulty.setText(topic.getDifficulty());
 
+        // Dynamic difficulty badge styling
+        String difficulty = topic.getDifficulty() != null ? topic.getDifficulty().trim() : "Beginner";
+        int bgResId = R.color.diff_beginner_bg;
+        int textResId = R.color.diff_beginner_text;
+
+        if ("Intermediate".equalsIgnoreCase(difficulty)) {
+            bgResId = R.color.diff_intermediate_bg;
+            textResId = R.color.diff_intermediate_text;
+        } else if ("Advanced".equalsIgnoreCase(difficulty)) {
+            bgResId = R.color.diff_advanced_bg;
+            textResId = R.color.diff_advanced_text;
+        }
+
+        holder.tvDifficulty.setBackgroundTintList(
+                androidx.core.content.ContextCompat.getColorStateList(holder.itemView.getContext(), bgResId));
+        holder.tvDifficulty.setTextColor(
+                androidx.core.content.ContextCompat.getColor(holder.itemView.getContext(), textResId));
+
         if (topic.isSaved()) {
             holder.ibBookmark.setImageResource(R.drawable.ic_bookmark_filled);
         } else {

@@ -61,8 +61,11 @@ public class DashboardActivity extends AppCompatActivity {
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top,
-                    systemBars.right, systemBars.bottom);
+            View appBar = findViewById(R.id.appBarLayout);
+            if (appBar != null) {
+                appBar.setPadding(systemBars.left, systemBars.top, systemBars.right, 0);
+            }
+            v.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom);
             return insets;
         });
 

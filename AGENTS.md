@@ -136,7 +136,7 @@ This document provides a technical overview of how the **MLExplorer** Android ap
 
 ### I. [`MLTopicAdapter.java`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/java/com/fawad/mlexplorer/MLTopicAdapter.java) & [`item_ml_topic.xml`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/res/layout/item_ml_topic.xml)
 - **Role:** Custom `RecyclerView.Adapter` and item layout for displaying Machine Learning topics.
-- **Features:** Material 3 card container with category chip, difficulty badge, title, description summary, bookmark toggle icon, and 3-dots overflow button. Handles click listeners for item view, bookmark button, popup menu, and context menu.
+- **Features:** Minimal & modern Material 3 card container (16dp rounded corners, 1.5dp elevation) with category chip, dynamic color-coded difficulty pill (Beginner, Intermediate, Advanced), title, description summary, top-right action button group (bookmark toggle and 3-dots overflow button), and details indicator. Handles click listeners for item view, bookmark button, popup menu, and context menu.
 
 ---
 
