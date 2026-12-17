@@ -211,6 +211,12 @@ public class DashboardActivity extends AppCompatActivity {
             } else if (id == R.id.nav_add_topic) {
                 showAddTopicDialog();
                 return true;
+            } else if (id == R.id.nav_sync_cloud) {
+                triggerCloudSync();
+                return true;
+            } else if (id == R.id.nav_web_api) {
+                triggerOnlineArticleFetch();
+                return true;
             } else if (id == R.id.nav_about) {
                 showAboutDialog();
                 return true;
@@ -265,6 +271,12 @@ public class DashboardActivity extends AppCompatActivity {
             loadTopics();
             Toast.makeText(this, "Topics refreshed", Toast.LENGTH_SHORT).show();
             return true;
+        } else if (id == R.id.action_sync_cloud) {
+            triggerCloudSync();
+            return true;
+        } else if (id == R.id.action_web_api) {
+            triggerOnlineArticleFetch();
+            return true;
         } else if (id == R.id.action_reset) {
             databaseHelper.onUpgrade(databaseHelper.getWritableDatabase(), 1, 1);
             loadTopics();
@@ -279,6 +291,53 @@ public class DashboardActivity extends AppCompatActivity {
         }
 
         return super.onOptionsItemSelected(item);
+    }
+
+    private void triggerCloudSync() {
+        Toast.makeText(this, getString(R.string.syncing_cloud_data), Toast.LENGTH_SHORT).show();
+        CloudSyncManager.performCloudSync(this, new CloudSyncManager.SyncCallback() {
+            @Override
+            public void onSyncSuccess(int itemsSynced, String message) {
+                loadTopics();
+                Toast.makeText(DashboardActivity.this, message, Toast.LENGTH_LONG).show();
+            }
+
+            @Override
+            public void onSyncFailed(String errorMessage) {
+                Toast.makeText(DashboardActivity.this, errorMessage, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private void triggerOnlineArticleFetch() {
+        Toast.makeText(this, getString(R.string.fetching_api_articles), Toast.LENGTH_SHORT).show();
+        MLWebServiceClient.fetchOnlineMLArticles(new MLWebServiceClient.ArticleCallback() {
+            @Override
+            public void onSuccess(List<MLWebServiceClient.MLArticle> articles) {
+                int imported = 0;
+                for (MLWebServiceClient.MLArticle article : articles) {
+                    boolean success = databaseHelper.addTopic(
+                            article.getTitle(),
+                            article.getCategory(),
+                            article.getSummary(),
+                            "Intermediate"
+                    );
+                    if (success) imported++;
+                }
+
+                loadTopics();
+                new AlertDialog.Builder(DashboardActivity.this)
+                        .setTitle("REST Web API Integration")
+                        .setMessage("Successfully fetched " + articles.size() + " articles from online Web Service!\n\nImported " + imported + " new ML topics into database.")
+                        .setPositiveButton("OK", null)
+                        .show();
+            }
+
+            @Override
+            public void onError(String errorMessage) {
+                Toast.makeText(DashboardActivity.this, errorMessage, Toast.LENGTH_LONG).show();
+            }
+        });
     }
 
     // --- CONTEXT MENU ---

@@ -65,4 +65,8 @@
     <string name="default_avatar_initial">S</string>
     <string name="topic_count_format">%1$d Topics</string>
     <string name="details_arrow">Details →</string>
+    <string name="sync_cloud_data">Sync Cloud Data</string>
+    <string name="syncing_cloud_data">Synchronizing with Cloud&#8230;</string>
+    <string name="fetch_online_api_articles">Fetch Online API Articles</string>
+    <string name="fetching_api_articles">Fetching latest ML articles via REST API&#8230;</string>
 </resources>

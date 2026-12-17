@@ -14,6 +14,17 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/action_sync_cloud"
+        android:icon="@drawable/ic_sparkles"
+        android:title="@string/sync_cloud_data"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_web_api"
+        android:title="@string/fetch_online_api_articles"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_reset"
         android:title="Reset Sample Data"
         app:showAsAction="never" />

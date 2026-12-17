@@ -18,6 +18,14 @@
             android:id="@+id/nav_add_topic"
             android:icon="@drawable/ic_add"
             android:title="Add New ML Topic" />
+        <item
+            android:id="@+id/nav_sync_cloud"
+            android:icon="@drawable/ic_sparkles"
+            android:title="@string/sync_cloud_data" />
+        <item
+            android:id="@+id/nav_web_api"
+            android:icon="@drawable/ic_explore_topics"
+            android:title="@string/fetch_online_api_articles" />
     </group>
 
     <item android:title="Account &amp; Info">
