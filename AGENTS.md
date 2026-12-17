@@ -27,6 +27,7 @@ This document provides a technical overview of how the **MLExplorer** Android ap
   - [`README.md`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/README.md) (Project documentation and technical overview, updated with project scope summary and UX guidelines note)
   - [`Assignment_1_Feasibility_Study.docx`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/Assignment_1_Feasibility_Study.docx) (Assignment 1 Feasibility Study Word Document - Max 2 pages)
   - [`Assignment_1_Feasibility_Study.md`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/Assignment_1_Feasibility_Study.md) (Markdown text of Assignment 1)
+  - [`Assignment_3_Submission.md`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/Assignment_3_Submission.md) (Markdown text of Assignment 3 Submission Document)
 
 ---
 
@@ -40,6 +41,8 @@ This document provides a technical overview of how the **MLExplorer** Android ap
     - Keys stored: `"name"`, `"email"`, `"password"`.
   - **Machine Learning Topics Data:** Uses local **SQLite Database** (`mlexplorer.db`) managed via [`DatabaseHelper`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/java/com/fawad/mlexplorer/DatabaseHelper.java).
     - Table: `topics` (`id`, `title`, `category`, `description`, `difficulty`, `is_saved`).
+  - **ContentProvider (Offline Support):** Custom [`MLTopicContentProvider`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/java/com/fawad/mlexplorer/MLTopicContentProvider.java) registered under `com.fawad.mlexplorer.provider` for structured internal and external data access (`content://com.fawad.mlexplorer.provider/topics`).
+  - **External Cloud Synchronization:** Managed asynchronously via [`CloudSyncManager`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/java/com/fawad/mlexplorer/CloudSyncManager.java) to sync local SQLite data with external REST cloud topics off the main UI thread.
 - **State Flow & Navigation:** Direct `Intent`-based navigation between Activities.
 
 ---
@@ -137,6 +140,20 @@ This document provides a technical overview of how the **MLExplorer** Android ap
 ### I. [`MLTopicAdapter.java`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/java/com/fawad/mlexplorer/MLTopicAdapter.java) & [`item_ml_topic.xml`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/res/layout/item_ml_topic.xml)
 - **Role:** Custom `RecyclerView.Adapter` and item layout for displaying Machine Learning topics.
 - **Features:** Minimal & modern Material 3 card container (16dp rounded corners, 1.5dp elevation) with category chip, dynamic color-coded difficulty pill (Beginner, Intermediate, Advanced), title, description summary, top-right action button group (bookmark toggle and 3-dots overflow button), and details indicator. Handles click listeners for item view, bookmark button, popup menu, and context menu.
+
+### J. [`MLTopicContentProvider.java`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/java/com/fawad/mlexplorer/MLTopicContentProvider.java)
+- **Role:** Custom `ContentProvider` for structured offline data access.
+- **Authority:** `com.fawad.mlexplorer.provider`
+- **Features:** Exposes `content://com.fawad.mlexplorer.provider/topics` endpoints for standard CRUD (`query`, `insert`, `update`, `delete`) over `mlexplorer.db` with observer notification support.
+
+### K. [`CloudSyncManager.java`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/java/com/fawad/mlexplorer/CloudSyncManager.java)
+- **Role:** Asynchronous background cloud synchronization manager.
+- **Features:** Executes off the main thread using Java `ExecutorService` and `Handler` to pull external cloud ML topics and update SQLite via `ContentResolver`, notifying UI callbacks.
+
+### L. [`MLWebServiceClient.java`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/app/src/main/java/com/fawad/mlexplorer/MLWebServiceClient.java) & REST Web Services
+- **Role:** Asynchronous REST Web Service client using `HttpURLConnection`.
+- **Features:** Interacts with external REST endpoints (`https://jsonplaceholder.typicode.com/posts`) for `GET` (fetching online ML research papers/articles) and `POST` (publishing user topics), updating local database upon response parsing.
+- **Postman Testing Documentation:** Standardized test suite collection provided in [`ML_Explorer_Postman_Collection.json`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/ML_Explorer_Postman_Collection.json) and guide in [`Postman_API_Testing_Guide.md`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/Postman_API_Testing_Guide.md).
 
 ---
 
