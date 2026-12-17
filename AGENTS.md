@@ -164,3 +164,5 @@ Whenever any changes are made:
 2. **Data Model / Storage Changes:** Update section 2 (Architecture & Design System) if database/SharedPreferences/API structure changes.
 3. **UI/UX Changes:** Update layout references and design tokens described in section 2 and section 4.
 4. **Dependencies / Build Changes:** Update section 1 or relevant tech stack notes.
+
+##
