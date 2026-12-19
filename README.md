@@ -91,6 +91,7 @@ MLExplorer/
 ## 🔗 Repository Link
 
 - **GitHub Repository**: [https://github.com/fawaddigital/MAD_Project.git](https://github.com/fawaddigital/MAD_Project.git)
+- **Submission Document**: Included in repository as [Assignment_3_Submission.docx](Assignment_3_Submission.docx) and [Assignment_3_Submission.md](Assignment_3_Submission.md).
 
 ---
 
