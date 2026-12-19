@@ -127,18 +127,16 @@ public class MLTopicAdapter extends RecyclerView.Adapter<MLTopicAdapter.TopicVie
 
 ## 4. Application Output & Screenshots
 
-> [!NOTE]
-> Below are placeholders for application output screenshots to include in the submission report.
+The following visual evidence demonstrates the functional execution of the application on the Android emulator:
 
-| Screen / Feature | Description | Screenshot Placeholder |
+| Screen / Feature | Description | Screenshot |
 | :--- | :--- | :--- |
-| **Main Dashboard & Database List** | Displays `RecyclerView` populated from SQLite database with category chips and action buttons. | `![Main Dashboard Screen](screenshots/main_dashboard.png)` |
-| **Navigation Drawer** | Opened `DrawerLayout` showing user header (Avatar, Name, Email) and module shortcuts. | `![Navigation Drawer](screenshots/navigation_drawer.png)` |
-| **Tab Navigation** | Category tabs (*Supervised*, *Deep Learning*, *Saved*) filtering topics dynamically. | `![Tab Navigation](screenshots/tab_navigation.png)` |
-| **Options Menu** | App bar Options Menu displaying *Add Topic*, *Refresh*, *Reset Database*, *About*, *Logout*. | `![Options Menu](screenshots/options_menu.png)` |
-| **Context Menu** | Long-press context menu on item card showing *Edit*, *Delete*, *Bookmark*, *Share*. | `![Context Menu](screenshots/context_menu.png)` |
-| **Popup Menu** | 3-dots overflow popup menu on card showing *Quick Details*, *Toggle Bookmark*, *Copy Description*. | `![Popup Menu](screenshots/popup_menu.png)` |
-| **GitHub Repository** | Screenshot showing updated commits on GitHub repo. | `![GitHub Repository](screenshots/github_repo.png)` |
+| **Main Dashboard & Database List** | Displays `RecyclerView` populated from SQLite database with category chips and action buttons. | ![Main Dashboard Screen](screenshots/main_dashboard.png) |
+| **Navigation Drawer** | Opened `DrawerLayout` showing user header (Avatar, Name, Email) and module shortcuts. | ![Navigation Drawer](screenshots/navigation_drawer.png) |
+| **Tab Navigation** | Category tabs (*Supervised*, *Deep Learning*, *Saved*) filtering topics dynamically. | ![Tab Navigation](screenshots/tab_navigation.png) |
+| **Options Menu** | App bar Options Menu displaying *Add Topic*, *Refresh*, *Reset Database*, *About*, *Logout*. | ![Options Menu](screenshots/options_menu.png) |
+| **Context Menu** | Long-press context menu on item card showing *Edit*, *Delete*, *Bookmark*, *Share*. | ![Context Menu](screenshots/context_menu.png) |
+| **Popup Menu** | 3-dots overflow popup menu on card showing *Quick Details*, *Toggle Bookmark*, *Copy Description*. | ![Popup Menu](screenshots/popup_menu.png) |
 
 ---
 
