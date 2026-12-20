@@ -92,6 +92,7 @@ MLExplorer/
 
 - **GitHub Repository**: [https://github.com/fawaddigital/MAD_Project.git](https://github.com/fawaddigital/MAD_Project.git)
 - **Submission Document**: Included in repository as [Assignment_3_Submission.docx](Assignment_3_Submission.docx) and [Assignment_3_Submission.md](Assignment_3_Submission.md).
+- **Postman API Collection**: Full REST testing guide available in [Postman_API_Testing_Guide.md](Postman_API_Testing_Guide.md).
 
 ---
 
