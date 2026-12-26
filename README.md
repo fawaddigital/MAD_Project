@@ -97,5 +97,5 @@ MLExplorer/
 ---
 
 ## 📝 License
-**Made by Team18**:
+**Made by Team**:
 Distributed under the MIT License.
