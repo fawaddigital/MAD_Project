@@ -29,6 +29,8 @@ This document provides a technical overview of how the **MLExplorer** Android ap
   - [`Assignment_1_Feasibility_Study.md`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/Assignment_1_Feasibility_Study.md) (Markdown text of Assignment 1)
   - [`Assignment_3_Submission.md`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/Assignment_3_Submission.md) (Markdown text of Assignment 3 Submission Document)
   - [`Assignment_3_Submission.docx`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/Assignment_3_Submission.docx) (Generated Assignment 3 Submission Word Document with embedded high-resolution screenshots)
+  - [`submission_document.md`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/submission_document.md) (Full comprehensive project submission document)
+  - [`submission_document.docx`](file:///C:/Users/fawad/AndroidStudioProjects/MLExplorer/submission_document.docx) (Word document version of full project submission)
 
 ---
 
